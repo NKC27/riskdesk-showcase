@@ -54,24 +54,36 @@ I set myself two rules:
 | **Risk** | 1-minute 95% VaR, annualised volatility, beta to the market, and maximum drawdown |
 | **Positions** | A live grid: price, % change, P&L, day P&L and weight for every position, with cells that flash green when they rise and red when they fall |
 
-<table>
-<tr>
-<td width="60%"><img src="docs/screenshots/risk-and-correlation.png" alt="Sector correlation heatmap and risk panel"></td>
-<td><img src="docs/screenshots/exposure.png" alt="Net exposure by sector"></td>
-</tr>
-<tr>
-<td><img src="docs/screenshots/pnl-zoom.png" alt="P&L chart zoomed to the last minute"></td>
-<td rowspan="2"><img src="docs/screenshots/mobile.png" alt="The dashboard on a phone" width="260"></td>
-</tr>
-<tr>
-<td><img src="docs/screenshots/blotter-5000.png" alt="Positions grid flashing at 5,000 ticks per second"></td>
-</tr>
-</table>
+### Risk panel and sector correlation
 
-*Clockwise from top left: the correlation heatmap and risk panel; sector
-exposure; the layout on a phone; the positions grid at 5,000 ticks/s, where
-each outline is a cell that just moved; the P&L chart zoomed to the last
-minute.*
+![Sector correlation heatmap and risk panel](docs/screenshots/risk-and-correlation.png)
+
+High-sensitivity sectors like Technology and Financials cluster together;
+Utilities and Healthcare sit apart. The risk panel says what each number is
+based on.
+
+### Positions at 5,000 ticks a second
+
+![Positions grid flashing at 5,000 ticks per second](docs/screenshots/blotter-5000.png)
+
+Each outlined cell has just changed: green for up, red for down. The ▲/▼
+arrows carry the same information for anyone who can't tell the colours
+apart.
+
+### Zooming the P&L chart
+
+![P&L chart zoomed to the last minute](docs/screenshots/pnl-zoom.png)
+
+The 1 min / 5 min windows follow the live data. You can also drag across the
+strip at the bottom.
+
+### Sector exposure and the phone layout
+
+<p>
+<img src="docs/screenshots/exposure.png" alt="Net exposure by sector" width="58%">
+&nbsp;
+<img src="docs/screenshots/mobile.png" alt="The dashboard on a phone" width="30%">
+</p>
 
 ## How it works
 
