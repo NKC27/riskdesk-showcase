@@ -88,20 +88,20 @@ strip at the bottom.
 ## How it works
 
 ```mermaid
-flowchart LR
-    subgraph Source["Price source (one of)"]
+flowchart TB
+    subgraph Source["Price source: one or the other"]
+        direction LR
         W["Web Worker<br/>market simulator<br/>(hosted demo)"]
-        S["Node server<br/>same simulator<br/>over WebSocket"]
+        S["Node server<br/>same simulator<br/>over WebSocket<br/>(validated with zod)"]
     end
-    B["Tick buffer<br/>flushed once per<br/>animation frame"]
-    R["Redux store<br/>prices · history"]
-    M["Memoised selectors<br/>positions · totals ·<br/>exposure · risk"]
-    U["React UI<br/>D3 charts ·<br/>AG Grid"]
+    B["Tick buffer<br/>flushed once per animation frame"]
+    R["Redux store<br/>prices and history"]
+    M["Memoised selectors<br/>positions, totals, exposure, risk"]
+    U["React UI<br/>D3 charts and AG Grid"]
     W --> B
-    S -->|"validated with zod"| B
+    S --> B
     B --> R --> M --> U
-    U -->|"tick rate"| W
-    U -->|"tick rate"| S
+    U -. "tick rate" .-> Source
 ```
 
 **One simulator, two places to run it.** The market simulator lives in a
