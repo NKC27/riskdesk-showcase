@@ -19,6 +19,7 @@ seconds to collect enough data for the risk panel and the heatmap.
 ## Contents
 
 - [Why I built it](#why-i-built-it)
+- [How I built it](#how-i-built-it)
 - [What it does](#what-it-does)
 - [How it works](#how-it-works)
 - [Problems I hit and how I fixed them](#problems-i-hit-and-how-i-fixed-them)
@@ -42,6 +43,15 @@ I set myself two rules:
 1. **It has to stay at 60 frames per second**, even at 5,000 ticks a second.
 2. **Every number has to be right and explained.** A risk figure with no time
    horizon or method behind it is worse than no figure at all.
+
+## How I built it
+
+I built RiskDesk with [Claude Code](https://claude.com/claude-code), Anthropic's
+AI coding assistant, as a pair programmer. I chose the project and the overall
+architecture, approved the plan for each milestone and decided what to keep or
+change. Claude wrote most of the code to those plans, writing the tests first,
+and checked each feature in the browser. The problems further down came from
+running and measuring the app, not from a checklist.
 
 ## What it does
 
