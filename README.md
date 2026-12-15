@@ -57,7 +57,7 @@ running and measuring the app, not from a checklist.
 
 | Panel | What you see |
 | --- | --- |
-| **Header** | Total P&L, day P&L, gross and net exposure, a tick-rate slider (1 to 5,000 ticks/s) and the connection status |
+| **Header** | Total P&L, day P&L, gross and net exposure, a tick-rate slider (1 to 5,000 ticks/s), the connection status and a light/dark switch |
 | **P&L over time** | Area chart of total P&L. Drag across the strip underneath to zoom, or use the 1 min / 5 min / All buttons |
 | **Net exposure by sector** | Long minus short per sector, with gross exposure as a faint bar behind |
 | **Sector correlation** | An 8 × 8 heatmap of how sectors move together |
@@ -94,6 +94,17 @@ strip at the bottom.
 &nbsp;
 <img src="docs/screenshots/mobile.png" alt="The dashboard on a phone" width="30%">
 </p>
+
+### Light and dark themes
+
+![The same dashboard in the light theme](docs/screenshots/dashboard-light.png)
+
+There's a switch in the top right. The first visit follows your system setting,
+and after that it remembers your choice. Every colour is a CSS variable, and I
+pointed the grid at the same variables, so switching theme is a single change
+on the page and nothing has to re-render. I checked both themes for colour
+contrast. The heatmap needed its own palette for each theme, because dark text
+on a pale cell reads well in light mode but not in dark.
 
 ## How it works
 
@@ -227,8 +238,8 @@ Measured on the live production build in Chrome, with all six panels running:
 
 ## Accessibility
 
-- Checked with axe-core: no violations on the live page, including colour
-  contrast, and an automated axe check runs in CI.
+- Checked with axe-core: no violations on the live page in either theme,
+  including colour contrast, and an automated axe check runs in CI.
 - Direction is never shown by colour alone: values carry ▲/▼ and a sign.
 - The P&L chart can be zoomed from the keyboard.
 - Charts have text descriptions ("Total P&L +$51,070, ranging from … over the
@@ -239,7 +250,7 @@ Measured on the live production build in Chrome, with all six panels running:
 
 ## Testing and CI
 
-- **110 automated tests** across the three packages: the risk maths against
+- **116 automated tests** across the three packages: the risk maths against
   hand-worked values, the simulator, the WebSocket server, the Redux store and
   selectors, and the React components.
 - Tests were written before the code for each feature.
@@ -251,7 +262,7 @@ Measured on the live production build in Chrome, with all six panels running:
 | Area | Choice |
 | --- | --- |
 | Language | TypeScript (strict) |
-| UI | React 19, Vite |
+| UI | React 19, Vite, Inter (self-hosted), CSS variables for theming |
 | State | Redux Toolkit with memoised selectors |
 | Charts | D3 (scales, shapes, brush) rendered through React |
 | Grid | AG Grid Community |
