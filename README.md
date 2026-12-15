@@ -124,10 +124,10 @@ second.
 
 ### Real market data, on my machine
 
-Run locally with a free Alpaca key, a **Data: Real · Simulated** switch
+Run locally with a free Twelve Data key, a **Data: Real · Simulated** switch
 appears. Real mode replays the last complete US trading day, using real
-one-minute prices for 60 large US stocks, at one trading minute per second.
-Alpaca's free data is for personal use only and can't be shown on a public
+one-minute prices for 40 large US stocks, at one trading minute per second.
+Twelve Data's free plan is for personal use only and can't be shown on a public
 website, so the hosted demo stays simulated and this README has no screenshot
 of it. I can show it live in an interview.
 
