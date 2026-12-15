@@ -122,6 +122,15 @@ the red and green text. I made the grid's own layers transparent and
 darkened two colours. Every combination still runs at 60 fps at 5,000 ticks a
 second.
 
+### Real market data, on my machine
+
+Run locally with a free Alpaca key, a **Data: Real · Simulated** switch
+appears. Real mode replays the last complete US trading day, using real
+one-minute prices for 60 large US stocks, at one trading minute per second.
+Alpaca's free data is for personal use only and can't be shown on a public
+website, so the hosted demo stays simulated and this README has no screenshot
+of it. I can show it live in an interview.
+
 ## How it works
 
 ```mermaid
@@ -266,7 +275,7 @@ Measured on the live production build in Chrome, with all six panels running:
 
 ## Testing and CI
 
-- **125 automated tests** across the three packages: the risk maths against
+- **159 automated tests** across the three packages: the risk maths against
   hand-worked values, the simulator, the WebSocket server, the Redux store and
   selectors, and the React components.
 - Tests were written before the code for each feature.
