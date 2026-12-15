@@ -57,7 +57,7 @@ running and measuring the app, not from a checklist.
 
 | Panel | What you see |
 | --- | --- |
-| **Header** | Total P&L, day P&L, gross and net exposure, a tick-rate slider (1 to 5,000 ticks/s), the connection status and a light/dark switch |
+| **Header** | Total P&L, day P&L, gross and net exposure, a tick-rate slider (1 to 5,000 ticks/s), the connection status, a light/dark switch and a style picker |
 | **P&L over time** | Area chart of total P&L. Drag across the strip underneath to zoom, or use the 1 min / 5 min / All buttons |
 | **Net exposure by sector** | Long minus short per sector, with gross exposure as a faint bar behind |
 | **Sector correlation** | An 8 × 8 heatmap of how sectors move together |
@@ -95,16 +95,32 @@ strip at the bottom.
 <img src="docs/screenshots/mobile.png" alt="The dashboard on a phone" width="30%">
 </p>
 
-### Light and dark themes
+### Light and dark, in three styles
 
-![The same dashboard in the light theme](docs/screenshots/dashboard-light.png)
+The header has two switches: light or dark, and a style (Clean, Glass or
+Vibrant). Any style works with either theme, and both choices are remembered.
 
-There's a switch in the top right. The first visit follows your system setting,
-and after that it remembers your choice. Every colour is a CSS variable, and I
-pointed the grid at the same variables, so switching theme is a single change
-on the page and nothing has to re-render. I checked both themes for colour
-contrast. The heatmap needed its own palette for each theme, because dark text
-on a pale cell reads well in light mode but not in dark.
+![The dashboard in the light theme](docs/screenshots/dashboard-light.png)
+
+**Glass**: frosted, see-through panels over a soft gradient, with a glow on
+the P&L line.
+
+![The dashboard in the Glass style](docs/screenshots/dashboard-glass.png)
+
+**Vibrant**: solid panels with bold colour, gradient stripes on the KPI cards
+and its own heatmap palette.
+
+![The dashboard in the Vibrant style](docs/screenshots/dashboard-vibrant.png)
+
+Every colour is a CSS variable, and I pointed the grid at the same variables,
+so switching is a single change on the page and nothing has to re-render. I
+checked all six combinations for colour contrast. Glass was the tricky one: an
+accessibility checker can't measure text over a blurred gradient, so I tested
+it against the strongest colour in the gradient instead. That showed the grid
+was painting the see-through panel colour three extra times, which washed out
+the red and green text. I made the grid's own layers transparent and
+darkened two colours. Every combination still runs at 60 fps at 5,000 ticks a
+second.
 
 ## How it works
 
@@ -238,7 +254,7 @@ Measured on the live production build in Chrome, with all six panels running:
 
 ## Accessibility
 
-- Checked with axe-core: no violations on the live page in either theme,
+- Checked with axe-core: no violations on the live page in any of the six theme and style combinations,
   including colour contrast, and an automated axe check runs in CI.
 - Direction is never shown by colour alone: values carry ▲/▼ and a sign.
 - The P&L chart can be zoomed from the keyboard.
@@ -250,7 +266,7 @@ Measured on the live production build in Chrome, with all six panels running:
 
 ## Testing and CI
 
-- **116 automated tests** across the three packages: the risk maths against
+- **125 automated tests** across the three packages: the risk maths against
   hand-worked values, the simulator, the WebSocket server, the Redux store and
   selectors, and the React components.
 - Tests were written before the code for each feature.
